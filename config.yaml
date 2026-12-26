@@ -21,5 +21,5 @@ filters:
   required: [namesten]
 sites:
   - { id: fourzida, enabled: true }
-  - { id: halooglasi, enabled: true }
+  - { id: halooglasi, enabled: false } # returns 403 from Vercel datacenter IPs (works locally)
   - { id: cityexpert, enabled: true }
