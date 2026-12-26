@@ -8,6 +8,7 @@ dependencies = [
   "beautifulsoup4",
   "pyyaml",
   "vercel",
+  "vercel-schedules",
 ]
 
 [tool.setuptools.packages.find]
