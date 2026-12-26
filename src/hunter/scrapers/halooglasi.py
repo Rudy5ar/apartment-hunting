@@ -21,6 +21,12 @@ def _structure(title: str, rooms: str) -> str:
         return "jednoiposoban"
     if "jednosoban" in low or rooms in ("1", "1.0", "1,0"):
         return "jednosoban"
+    if "dvoiposoban" in low or rooms in ("2.5", "2,5"):
+        return "dvoiposoban"
+    if "dvosoban" in low or rooms in ("2", "2.0", "2,0"):
+        return "dvosoban"
+    if "trosoban" in low or rooms in ("3", "3.0", "3,0"):
+        return "trosoban"
     return ""
 
 

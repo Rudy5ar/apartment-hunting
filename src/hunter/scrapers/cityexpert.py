@@ -14,7 +14,12 @@ _STRUCTURES = {
     "1": "jednosoban",
     "1.5": "jednoiposoban",
     "2.0": "dvosoban",
+    "2": "dvosoban",
+    "2.5": "dvoiposoban",
+    "3.0": "trosoban",
+    "3": "trosoban",
 }
+_FURNISHED = {1: "namesten", 2: "polunamesten", 3: "prazan"}
 _AMENITY = {"furaircon": "klima", "furinverter": "klima"}
 _PHONE = re.compile(r"\+381[\d\s/\-]{6,16}|06\d[\d\s/\-]{6,14}")
 
@@ -28,16 +33,21 @@ def _result_list(html: str) -> list[dict]:
     data = json.loads(match.group(1))
     for value in data.values():
         body = value.get("b") if isinstance(value, dict) else None
-        result = body.get("result") if isinstance(body, dict) else None
-        if isinstance(result, list) and result and isinstance(result[0], dict):
-            if "propId" in result[0]:
+        if not isinstance(body, dict) or "result" not in body:
+            continue
+        result = body.get("result")
+        if isinstance(result, list):
+            if not result or (isinstance(result[0], dict) and "propId" in result[0]):
                 return result
     raise RuntimeError("cityexpert.rs JSON had no listing results")
 
 
 def search(cfg: Config) -> list[Listing]:
     city = fold_city(cfg.filters.city)
-    html = get_text(f"https://cityexpert.rs/izdavanje-nekretnina/{city}")
+    max_rent = int(cfg.filters.max_rent_eur)
+    html = get_text(
+        f"https://cityexpert.rs/izdavanje-nekretnina/{city}?maxPrice={max_rent}"
+    )
     listings: list[Listing] = []
     for item in _result_list(html):
         prop_id = str(item.get("propId"))
@@ -46,6 +56,7 @@ def search(cfg: Config) -> list[Listing]:
         amenity_words = [
             _AMENITY[part.lower()] for part in furnishing if part.lower() in _AMENITY
         ]
+        furnished_word = _FURNISHED.get(item.get("furnished"), "")
         street = str(item.get("street") or "")
         structure = _STRUCTURES.get(str(item.get("structure")), "")
         listings.append(
@@ -56,7 +67,18 @@ def search(cfg: Config) -> list[Listing]:
                 price_eur=float(item["price"]) if item.get("price") is not None else None,
                 structure=structure,
                 city=cfg.filters.city,
-                text=" ".join([cfg.filters.city, street, *polygons, *amenity_words, *furnishing]),
+                text=" ".join(
+                    part
+                    for part in [
+                        cfg.filters.city,
+                        street,
+                        furnished_word,
+                        *polygons,
+                        *amenity_words,
+                        *furnishing,
+                    ]
+                    if part
+                ),
                 address=street,
             )
         )
