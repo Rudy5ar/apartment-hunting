@@ -51,6 +51,10 @@ def _required_ok(listing: Listing, required: list[str]) -> bool:
             if not re.search(r"optik", blob):
                 return False
             continue
+        if key == "namesten":
+            if not re.search(r"\bnamesten\w*", blob):
+                return False
+            continue
         if key not in blob:
             return False
     return True

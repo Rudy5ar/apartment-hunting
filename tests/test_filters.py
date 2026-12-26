@@ -27,7 +27,7 @@ FILTERS = Filters(
         "sajmiste",
         "rotkvarija",
     ],
-    required=[],
+    required=["namesten"],
 )
 
 
@@ -39,7 +39,7 @@ def listing(**overrides) -> Listing:
         price_eur=300,
         structure="jednosoban",
         city="novi sad",
-        text="novi sad Liman 3 jednosoban",
+        text="novi sad Liman 3 jednosoban Namešteno",
         address="Bulevar",
     )
     data.update(overrides)
@@ -91,6 +91,9 @@ def main() -> None:
         ),
         FILTERS,
     )
+    assert not amenity_match(listing(text="novi sad Liman 3 jednosoban Polunamešteno"), FILTERS)
+    assert not amenity_match(listing(text="novi sad Liman 3 jednosoban Nenamešteno"), FILTERS)
+    assert not amenity_match(listing(text="novi sad Liman 3 jednosoban Prazno"), FILTERS)
     print("ok")
 
 

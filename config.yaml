@@ -18,6 +18,7 @@ filters:
     - avijaticarsko
     - sajmiste
     - rotkvarija
+  required: [namesten]
 sites:
   - { id: fourzida, enabled: true }
   - { id: halooglasi, enabled: false }
