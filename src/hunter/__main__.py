@@ -6,12 +6,12 @@ from hunter.config import load_config, load_env
 from hunter.filters import amenity_match, hard_match
 from hunter.notify import format_listing, send
 from hunter.scrapers import ENRICH, SCRAPERS
-from hunter.store import Store
+from hunter.store import BlobStore, Store, make_store
 
 log = logging.getLogger("hunter")
 
 
-def poll_once(cfg, store: Store, token: str, chat_id: str) -> None:
+def poll_once(cfg, store: Store | BlobStore, token: str, chat_id: str) -> None:
     for site in cfg.sites:
         if not site.enabled:
             continue
@@ -50,6 +50,7 @@ def poll_once(cfg, store: Store, token: str, chat_id: str) -> None:
                 log.exception("telegram failed for %s %s", site.id, listing.id)
                 continue
             store.mark(site.id, listing.id)
+            store.flush()
             log.info("notified %s %s", site.id, listing.id)
         if baseline:
             try:
@@ -62,6 +63,7 @@ def poll_once(cfg, store: Store, token: str, chat_id: str) -> None:
                 log.exception("baseline telegram failed for %s", site.id)
                 continue
             store.set_ready(site.id)
+            store.flush()
             log.info("%s baseline saved %s matches", site.id, len(matches))
 
 
@@ -75,7 +77,7 @@ def main() -> None:
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "")
     if not token or not chat_id:
         raise SystemExit("Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env")
-    store = Store()
+    store = make_store()
     while True:
         try:
             poll_once(cfg, store, token, chat_id)

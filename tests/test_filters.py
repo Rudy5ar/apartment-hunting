@@ -9,10 +9,25 @@ from hunter.listing import Listing
 
 FILTERS = Filters(
     city="novi sad",
-    structures=["jednosoban"],
-    max_rent_eur=350,
-    neighborhoods=["grbavica", "liman 3", "liman 4"],
-    required=["klima", "optika"],
+    structures=["jednosoban", "jednoiposoban", "dvosoban"],
+    min_rent_eur=200,
+    max_rent_eur=320,
+    neighborhoods=[
+        "liman",
+        "telep",
+        "podbara",
+        "salajka",
+        "centar",
+        "detelinara",
+        "bistrica",
+        "novo naselje",
+        "adamovicevo",
+        "avijacija",
+        "avijaticarsko",
+        "sajmiste",
+        "rotkvarija",
+    ],
+    required=[],
 )
 
 
@@ -24,7 +39,7 @@ def listing(**overrides) -> Listing:
         price_eur=300,
         structure="jednosoban",
         city="novi sad",
-        text="novi sad Liman 3 jednosoban klima optika",
+        text="novi sad Liman 3 jednosoban",
         address="Bulevar",
     )
     data.update(overrides)
@@ -34,31 +49,48 @@ def listing(**overrides) -> Listing:
 def main() -> None:
     assert hard_match(listing(), FILTERS)
     assert amenity_match(listing(), FILTERS)
+    assert hard_match(listing(price_eur=200), FILTERS)
+    assert hard_match(listing(price_eur=320), FILTERS)
+    assert not hard_match(listing(price_eur=199), FILTERS)
+    assert not hard_match(listing(price_eur=321), FILTERS)
     assert hard_match(
         listing(
-            text="novi sad liman-iii jednosoban klima optički",
-            url="https://x/jednosoban-stan/abc",
+            structure="dvosoban",
+            text="novi sad Nova Detelinara dvosoban",
+            url="https://x/nova-detelinara/dvosoban-stan/abc",
+        ),
+        FILTERS,
+    )
+    assert hard_match(
+        listing(
+            text="novi sad Avijatičarsko naselje jednosoban",
+            url="https://x/avijaticarsko-naselje/jednosoban-stan/abc",
+        ),
+        FILTERS,
+    )
+    assert hard_match(
+        listing(
+            text="novi sad Sajmište jednoiposoban",
+            structure="jednoiposoban",
+            url="https://x/sajmiste/jednoiposoban-stan/abc",
         ),
         FILTERS,
     )
     assert not hard_match(
         listing(
-            text="novi sad Liman 1 jednosoban klima optika",
-            url="https://x/liman-1/jednosoban-stan/abc",
+            text="novi sad Grbavica jednosoban",
+            url="https://x/grbavica/jednosoban-stan/abc",
         ),
         FILTERS,
     )
     assert not hard_match(
         listing(
-            text="novi sad Liman 2 jednosoban klima optika",
-            url="https://x/liman-2/jednosoban-stan/abc",
+            structure="garsonjera",
+            text="novi sad Liman 3 garsonjera",
+            url="https://x/garsonjera",
         ),
         FILTERS,
     )
-    assert not hard_match(listing(price_eur=351), FILTERS)
-    assert not hard_match(listing(structure="garsonjera", text="novi sad Liman 3 garsonjera klima optika", url="https://x/garsonjera"), FILTERS)
-    assert not amenity_match(listing(text="novi sad Liman 3 jednosoban optika"), FILTERS)
-    assert not amenity_match(listing(text="novi sad Liman 3 jednosoban klima"), FILTERS)
     print("ok")
 
 

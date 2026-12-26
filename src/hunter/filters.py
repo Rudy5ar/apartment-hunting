@@ -62,6 +62,8 @@ def hard_match(listing: Listing, filters) -> bool:
         return False
     if listing.price_eur is None or listing.price_eur > filters.max_rent_eur:
         return False
+    if listing.price_eur < getattr(filters, "min_rent_eur", 0):
+        return False
     if not _structure_ok(listing, filters.structures):
         return False
     return matched_neighborhood(blob, filters.neighborhoods) is not None

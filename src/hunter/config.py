@@ -12,6 +12,7 @@ class Filters:
     max_rent_eur: float
     neighborhoods: list[str]
     required: list[str]
+    min_rent_eur: float = 0.0
 
 
 @dataclass
@@ -48,6 +49,7 @@ def load_config(path: str | None = None) -> Config:
         filters=Filters(
             city=str(filters["city"]),
             structures=[str(item) for item in filters["structures"]],
+            min_rent_eur=float(filters.get("min_rent_eur", 0)),
             max_rent_eur=float(filters["max_rent_eur"]),
             neighborhoods=[str(item) for item in filters["neighborhoods"]],
             required=[str(item) for item in filters.get("required", [])],

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "hunter": {
+      "root": ".",
+      "entrypoint": "jobs.poll",
+      "runtime": "python"
+    }
+  }
+}

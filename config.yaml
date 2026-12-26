@@ -1,9 +1,23 @@
 poll_seconds: 45
 filters:
   city: novi sad
-  structures: [jednosoban, jednoiposoban]
-  max_rent_eur: 350
-  neighborhoods: [grbavica, "liman 3", "liman 4"]
+  structures: [jednosoban, jednoiposoban, dvosoban]
+  min_rent_eur: 200
+  max_rent_eur: 320
+  neighborhoods:
+    - liman
+    - telep
+    - podbara
+    - salajka
+    - centar
+    - detelinara
+    - bistrica
+    - novo naselje
+    - adamovicevo
+    - avijacija
+    - avijaticarsko
+    - sajmiste
+    - rotkvarija
 sites:
   - { id: fourzida, enabled: true }
   - { id: halooglasi, enabled: false }
