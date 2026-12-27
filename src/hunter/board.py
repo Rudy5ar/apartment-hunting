@@ -14,14 +14,13 @@ from hunter.notify import send
 log = logging.getLogger("hunter.board")
 
 VALID_TYPES = ("bug", "request")
-VALID_STATES = ("new", "active", "resolved", "closed")
+VALID_STATES = ("new", "active", "resolved")
 VALID_PRIORITIES = (1, 2, 3, 4)
 
 STATE_LABELS = {
     "new": "New",
     "active": "Active",
     "resolved": "Resolved",
-    "closed": "Closed",
 }
 TYPE_LABELS = {"bug": "Bug", "request": "Filter Change"}
 
@@ -148,6 +147,10 @@ def create_ticket(
 
     description = str(payload.get("description") or "").strip()[:4000]
     listing_url = _clean_url(str(payload.get("listing_url") or ""))
+    initial_state = str(payload.get("state") or "new").strip().lower()
+    if initial_state not in VALID_STATES or actor["role"] != "dev":
+        initial_state = "new"
+    is_demo = bool(payload.get("demo")) and actor["role"] == "dev"
 
     data = store.load()
     ticket_id = int(data.get("next_id", 101))
@@ -158,10 +161,11 @@ def create_ticket(
         "title": title,
         "description": description,
         "listing_url": listing_url,
-        "state": "new",
+        "state": initial_state,
         "priority": priority,
-        "reporter": actor["name"],
+        "reporter": str(payload.get("reporter") or actor["name"]) if is_demo else actor["name"],
         "assignee": "Petar",
+        "demo": is_demo,
         "created_at": now,
         "updated_at": now,
         "comments": [],
@@ -170,7 +174,7 @@ def create_ticket(
     data.setdefault("tickets", []).append(ticket)
     store.save(data)
 
-    if actor["role"] == "pm":
+    if actor["role"] == "pm" and not is_demo:
         lines = [
             f"Boards · New {TYPE_LABELS[item_type]} #{ticket_id} [P{priority}]",
             f"From {actor['name']}: {title}",
@@ -241,7 +245,7 @@ def update_ticket(
     if changed:
         ticket["updated_at"] = _now_iso()
         store.save(data)
-        if ticket["state"] != old_state:
+        if ticket["state"] != old_state and not ticket.get("demo"):
             _notify(
                 actor["role"],
                 f"Boards · #{ticket_id} moved to {STATE_LABELS[ticket['state']]} by {actor['name']}\n{ticket['title']}",
@@ -280,10 +284,11 @@ def add_comment(
     ticket["updated_at"] = now
     store.save(data)
 
-    _notify(
-        actor["role"],
-        f"Boards · Comment on #{ticket_id} ({ticket['title']})\n{actor['name']}: {body[:300]}",
-    )
+    if not ticket.get("demo"):
+        _notify(
+            actor["role"],
+            f"Boards · Comment on #{ticket_id} ({ticket['title']})\n{actor['name']}: {body[:300]}",
+        )
     return ticket
 
 

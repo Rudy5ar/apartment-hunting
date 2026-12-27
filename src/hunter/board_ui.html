@@ -309,20 +309,12 @@ button { cursor: pointer; }
 .banner[hidden] { display: none; }
 .banner b { color: var(--err); }
 
-/* Mobile column switcher */
-.mobile-cols {
-  display: none;
-  padding: 0 12px 10px;
-}
-.mobile-cols .seg { width: 100%; }
-.mobile-cols .seg-btn { flex: 1; justify-content: center; padding: 7px 6px; }
-
-/* 4-Column Floating Kanban Board */
+/* 3-Column Floating Kanban Board */
 .board {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   padding: 0 12px 12px;
 }
@@ -689,8 +681,8 @@ button { cursor: pointer; }
 }
 .toast.on { opacity: 1; }
 
-/* Mobile */
-@media (max-width: 900px) {
+/* Narrow / Mobile: stack all 3 columns visibly (no hidden tabs) */
+@media (max-width: 640px) {
   .shell { height: auto; min-height: 100vh; overflow: visible; }
   .topbar { padding: 0 12px; gap: 6px; }
   .brand { font-size: 15px; }
@@ -700,13 +692,11 @@ button { cursor: pointer; }
   .topbar .btn.ghost.sm { padding: 6px 8px; }
   .boardbar { padding: 0 12px 10px; }
   .search-wrap { max-width: none; }
-  .mobile-cols { display: block; }
   .board {
     grid-template-columns: 1fr;
-    padding: 0 12px 20px;
+    padding: 0 12px 24px;
   }
-  .col { display: none; min-height: 320px; }
-  .col.mobile-on { display: flex; }
+  .col { min-height: 140px; }
   .drawer {
     width: calc(100vw - 16px);
     height: calc(100% - 16px);
@@ -814,10 +804,6 @@ button { cursor: pointer; }
     <button type="button" class="btn ghost sm" id="refreshBtn">Refresh</button>
   </div>
 
-  <div class="mobile-cols" id="mobileCols" hidden>
-    <div class="seg" id="mobileColTabs" role="tablist" aria-label="Columns"></div>
-  </div>
-
   <div class="locked-wrap" id="lockedWrap" hidden>
     <div class="locked-card">
       <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
@@ -832,7 +818,7 @@ button { cursor: pointer; }
   </div>
 
   <main class="board" id="board" hidden tabindex="-1">
-    <section class="col mobile-on" data-state="new" aria-label="New">
+    <section class="col" data-state="new" aria-label="New">
       <div class="col-head">
         <span class="dot dot-new"></span>
         <h2 class="col-name">New</h2>
@@ -858,15 +844,6 @@ button { cursor: pointer; }
       </div>
       <div class="col-body" data-list="resolved"></div>
     </section>
-
-    <section class="col" data-state="closed" aria-label="Closed">
-      <div class="col-head">
-        <span class="dot dot-closed"></span>
-        <h2 class="col-name">Closed</h2>
-        <span class="col-count" data-count="closed">0</span>
-      </div>
-      <div class="col-body" data-list="closed"></div>
-    </section>
   </main>
 </div>
 
@@ -891,10 +868,9 @@ button { cursor: pointer; }
   const THEME_STORAGE = "ah_board_theme_v1";
 
   const COLUMNS = [
-    { id: "new", label: "New", dot: "dot-new", box: "st-new", title: "Waiting for developer", detail: "Filed and assigned to Petar." },
-    { id: "active", label: "Active", dot: "dot-active", box: "st-active", title: "In progress", detail: "Petar is working on this." },
-    { id: "resolved", label: "Resolved", dot: "dot-resolved", box: "st-resolved", title: "Resolved — ready for QA", detail: "Fix deployed. Ready to verify and close." },
-    { id: "closed", label: "Closed", dot: "dot-closed", box: "st-closed", title: "Closed", detail: "Verified and closed." },
+    { id: "new", label: "New", dot: "dot-new", box: "st-new", title: "New", detail: "Reported and waiting for developer." },
+    { id: "active", label: "Active", dot: "dot-active", box: "st-active", title: "Active", detail: "Petar is working on this." },
+    { id: "resolved", label: "Resolved", dot: "dot-resolved", box: "st-resolved", title: "Resolved", detail: "Fixed and shipped." },
   ];
   const COL_MAP = Object.fromEntries(COLUMNS.map((c) => [c.id, c]));
 
@@ -917,7 +893,6 @@ button { cursor: pointer; }
   let tickets = [];
   let typeFilter = "all";
   let query = "";
-  let mobileCol = "new";
   let openId = null;
   let draggingId = null;
 
@@ -1022,39 +997,11 @@ button { cursor: pointer; }
     });
   }
 
-  function renderMobileTabs(vis) {
-    const tabs = $("mobileColTabs");
-    tabs.replaceChildren();
-    COLUMNS.forEach((c) => {
-      const count = vis.filter((t) => t.state === c.id).length;
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = `seg-btn${mobileCol === c.id ? " on" : ""}`;
-      b.setAttribute("role", "tab");
-      b.setAttribute("aria-selected", String(mobileCol === c.id));
-      b.append(document.createTextNode(c.label + " "));
-      const n = document.createElement("span");
-      n.className = "seg-n";
-      n.textContent = String(count);
-      b.appendChild(n);
-      b.addEventListener("click", () => {
-        mobileCol = c.id;
-        document.querySelectorAll(".col").forEach((el) =>
-          el.classList.toggle("mobile-on", el.dataset.state === mobileCol)
-        );
-        renderMobileTabs(visibleTickets());
-      });
-      tabs.appendChild(b);
-    });
-  }
-
   function renderBoard() {
     const vis = visibleTickets();
     const open = tickets.filter((t) => t.state === "new" || t.state === "active").length;
-    const done = tickets.length - open;
-    $("metaStats").textContent = `${open} open · ${done} done`;
-
-    renderMobileTabs(vis);
+    const done = tickets.filter((t) => t.state === "resolved").length;
+    $("metaStats").textContent = `${open} open · ${done} resolved`;
 
     COLUMNS.forEach((c) => {
       const items = vis.filter((t) => t.state === c.id);
@@ -1482,7 +1429,6 @@ button { cursor: pointer; }
       $("lockedWrap").hidden = true;
       $("board").hidden = false;
       $("boardbar").hidden = false;
-      $("mobileCols").hidden = false;
       $("topMeta").hidden = false;
       $("roleChip").hidden = false;
       $("openCompose").hidden = false;
@@ -1497,7 +1443,6 @@ button { cursor: pointer; }
         $("lockedWrap").hidden = false;
         $("board").hidden = true;
         $("boardbar").hidden = true;
-        $("mobileCols").hidden = true;
         $("topMeta").hidden = true;
         $("roleChip").hidden = true;
         $("openCompose").hidden = true;
@@ -1623,7 +1568,6 @@ button { cursor: pointer; }
   } else {
     $("board").hidden = false;
     $("boardbar").hidden = false;
-    $("mobileCols").hidden = false;
     load(true);
   }
 })();

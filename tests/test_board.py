@@ -69,10 +69,17 @@ def main() -> None:
                 assert len(commented["comments"]) == 1
                 assert len(sent) == 4 and sent[3][0] == "5313317316"
 
-                # PM signs off -> Closed -> pings Dev
-                closed = update_ticket(store, pm, 101, {"state": "closed"})
-                assert closed["state"] == "closed"
+                # PM reopens to New -> pings Dev
+                reopened = update_ticket(store, pm, 101, {"state": "new"})
+                assert reopened["state"] == "new"
                 assert len(sent) == 5 and sent[4][0] == "5313317316"
+
+                # Demo tickets never send Telegram pings on move/comment
+                demo = create_ticket(store, dev, {"title": "Demo card", "demo": True, "state": "active"})
+                update_ticket(store, dev, demo["id"], {"state": "resolved"})
+                add_comment(store, dev, demo["id"], {"body": "Silent test comment"})
+                assert len(sent) == 5
+                delete_ticket(store, dev, demo["id"])
 
                 # Reject unsafe URL schemes
                 try:
