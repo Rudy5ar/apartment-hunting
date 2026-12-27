@@ -102,7 +102,16 @@ def make_ticket_store() -> LocalTicketStore | BlobTicketStore:
     return LocalTicketStore()
 
 
-def _notify(role: str, text: str) -> None:
+def _ticket_link(actor_role: str, ticket_id: int) -> str:
+    base = os.environ.get("BOARD_URL", "https://apartment-hunting-eight.vercel.app").rstrip("/")
+    key_env = "BOARD_DEV_KEY" if actor_role == "pm" else "BOARD_PM_KEY"
+    key = os.environ.get(key_env, "")
+    if not key:
+        return base
+    return f"{base}/?k={key}&ticket={ticket_id}"
+
+
+def _notify(role: str, text: str, ticket_id: int | None = None) -> None:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
     if not token:
         return
@@ -111,6 +120,8 @@ def _notify(role: str, text: str) -> None:
     chat_id = os.environ.get(target_env, "")
     if not chat_id:
         return
+    if ticket_id is not None:
+        text = f"{text}\n{_ticket_link(role, ticket_id)}"
     try:
         send(token, chat_id, text)
     except Exception:
@@ -183,7 +194,7 @@ def create_ticket(
             lines.append(description[:280])
         if listing_url:
             lines.append(listing_url)
-        _notify("pm", "\n".join(lines))
+        _notify("pm", "\n".join(lines), ticket_id)
 
     return ticket
 
@@ -257,6 +268,7 @@ def update_ticket(
             _notify(
                 actor["role"],
                 f"Boards · #{ticket_id} moved to {STATE_LABELS[ticket['state']]} by {actor['name']}\n{ticket['title']}",
+                ticket_id,
             )
 
     return ticket
@@ -296,6 +308,7 @@ def add_comment(
         _notify(
             actor["role"],
             f"Boards · Comment on #{ticket_id} ({ticket['title']})\n{actor['name']}: {body[:300]}",
+            ticket_id,
         )
     return ticket
 

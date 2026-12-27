@@ -53,6 +53,7 @@ def main() -> None:
                 assert created["id"] == 101
                 assert created["state"] == "new"
                 assert len(sent) == 1 and sent[0][0] == "5313317316"
+                assert "?k=dev-secret&ticket=101" in sent[0][1]
 
                 # PM can drag/move tickets too -> pings Dev
                 moved = update_ticket(store, pm, 101, {"state": "active"})
@@ -64,6 +65,7 @@ def main() -> None:
                 assert updated["state"] == "resolved"
                 assert updated["type"] == "nitpick"
                 assert len(sent) == 3 and sent[2][0] == "7340791476"
+                assert "?k=pm-secret&ticket=101" in sent[2][1]
 
                 # PM comments -> pings Dev
                 commented = add_comment(store, pm, 101, {"body": "Looks good now"})
