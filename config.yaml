@@ -1,7 +1,7 @@
 poll_seconds: 45
 filters:
   city: novi sad
-  structures: [jednosoban, jednoiposoban, dvosoban]
+  structures: [garsonjera, jednosoban, jednoiposoban, dvosoban]
   min_rent_eur: 200
   max_rent_eur: 320
   neighborhoods:

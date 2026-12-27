@@ -9,7 +9,7 @@ from hunter.listing import Listing
 
 FILTERS = Filters(
     city="novi sad",
-    structures=["jednosoban", "jednoiposoban", "dvosoban"],
+    structures=["garsonjera", "jednosoban", "jednoiposoban", "dvosoban"],
     min_rent_eur=200,
     max_rent_eur=320,
     neighborhoods=[
@@ -83,11 +83,19 @@ def main() -> None:
         ),
         FILTERS,
     )
-    assert not hard_match(
+    assert hard_match(
         listing(
             structure="garsonjera",
-            text="novi sad Liman 3 garsonjera",
-            url="https://x/garsonjera",
+            text="novi sad Liman 3 garsonjera Namešteno",
+            url="https://x/liman-3/garsonjera",
+        ),
+        FILTERS,
+    )
+    assert not hard_match(
+        listing(
+            structure="trosoban",
+            text="novi sad Liman 3 trosoban Namešteno",
+            url="https://x/liman-3/trosoban",
         ),
         FILTERS,
     )
