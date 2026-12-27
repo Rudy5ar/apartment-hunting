@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from hunter.config import Filters
 from hunter.filters import amenity_match, hard_match
 from hunter.listing import Listing
+from hunter.notify import format_listing
 
 FILTERS = Filters(
     city="novi sad",
@@ -102,6 +103,13 @@ def main() -> None:
     assert not amenity_match(listing(text="novi sad Liman 3 jednosoban Polunamešteno"), FILTERS)
     assert not amenity_match(listing(text="novi sad Liman 3 jednosoban Nenamešteno"), FILTERS)
     assert not amenity_match(listing(text="novi sad Liman 3 jednosoban Prazno"), FILTERS)
+    msg = format_listing(listing(), FILTERS.neighborhoods)
+    assert msg.splitlines() == [
+        "Tip: Jednosoban",
+        "Cena: 300 EUR",
+        "Lokacija: Liman — Bulevar",
+        "https://www.4zida.rs/izdavanje-stanova/liman-3-novi-sad/jednosoban-stan/abc",
+    ], msg
     print("ok")
 
 
