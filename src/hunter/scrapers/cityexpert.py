@@ -42,12 +42,25 @@ def _result_list(html: str) -> list[dict]:
     raise RuntimeError("cityexpert.rs JSON had no listing results")
 
 
+def _listing_urls(html: str, city: str) -> dict[str, str]:
+    pattern = re.compile(
+        rf'href="((?:https://cityexpert\.rs)?/izdavanje-nekretnina/{re.escape(city)}/(\d+)/[^"]+)"'
+    )
+    urls: dict[str, str] = {}
+    for raw_url, prop_id in pattern.findall(html):
+        if raw_url.startswith("/"):
+            raw_url = "https://cityexpert.rs" + raw_url
+        urls.setdefault(prop_id, raw_url)
+    return urls
+
+
 def search(cfg: Config) -> list[Listing]:
     city = fold_city(cfg.filters.city)
     max_rent = int(cfg.filters.max_rent_eur)
     html = get_text(
         f"https://cityexpert.rs/izdavanje-nekretnina/{city}?maxPrice={max_rent}"
     )
+    urls = _listing_urls(html, city)
     listings: list[Listing] = []
     for item in _result_list(html):
         prop_id = str(item.get("propId"))
@@ -63,7 +76,8 @@ def search(cfg: Config) -> list[Listing]:
             Listing(
                 site="cityexpert",
                 id=prop_id,
-                url=f"https://cityexpert.rs/izdavanje-nekretnina/{city}/{prop_id}",
+                url=urls.get(prop_id)
+                or f"https://cityexpert.rs/izdavanje-nekretnina/{city}/{prop_id}",
                 price_eur=float(item["price"]) if item.get("price") is not None else None,
                 structure=structure,
                 city=cfg.filters.city,
