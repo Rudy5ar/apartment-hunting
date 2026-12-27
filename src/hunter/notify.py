@@ -25,13 +25,13 @@ def send(token: str, chat_id: str, text: str) -> None:
 def format_listing(listing: Listing, neighborhoods: list[str]) -> str:
     area = matched_neighborhood(listing.text + " " + listing.url, neighborhoods) or ""
     tip = listing.structure.capitalize() if listing.structure else "Stan"
-    lines = [f"Tip: {tip}"]
+    lines = [tip]
     if listing.price_eur is not None:
-        lines.append(f"Cena: {int(listing.price_eur)} EUR")
+        lines.append(f"{int(listing.price_eur)} EUR")
     place = " — ".join(part for part in (area.capitalize() if area else "", listing.address) if part)
     if place:
-        lines.append(f"Lokacija: {place}")
+        lines.append(place)
     if listing.phone:
-        lines.append(f"Tel: {listing.phone}")
+        lines.append(listing.phone)
     lines.append(listing.url)
     return "\n".join(lines)

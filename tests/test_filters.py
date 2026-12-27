@@ -105,9 +105,9 @@ def main() -> None:
     assert not amenity_match(listing(text="novi sad Liman 3 jednosoban Prazno"), FILTERS)
     msg = format_listing(listing(), FILTERS.neighborhoods)
     assert msg.splitlines() == [
-        "Tip: Jednosoban",
-        "Cena: 300 EUR",
-        "Lokacija: Liman — Bulevar",
+        "Jednosoban",
+        "300 EUR",
+        "Liman — Bulevar",
         "https://www.4zida.rs/izdavanje-stanova/liman-3-novi-sad/jednosoban-stan/abc",
     ], msg
     print("ok")
