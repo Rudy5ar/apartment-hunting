@@ -198,8 +198,6 @@ def update_ticket(
         new_state = str(payload["state"]).strip().lower()
         if new_state not in VALID_STATES:
             raise ValueError("Invalid state")
-        if actor["role"] == "pm" and new_state not in ("new", "closed"):
-            raise PermissionError("PM can reopen to New or sign off as Closed")
         if new_state != old_state:
             ticket["state"] = new_state
             changed = True

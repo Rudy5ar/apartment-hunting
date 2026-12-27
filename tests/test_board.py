@@ -54,27 +54,25 @@ def main() -> None:
                 assert created["state"] == "new"
                 assert len(sent) == 1 and sent[0][0] == "5313317316"
 
-                # PM cannot move directly to Active
-                try:
-                    update_ticket(store, pm, 101, {"state": "active"})
-                    assert False, "expected PermissionError"
-                except PermissionError:
-                    pass
+                # PM can drag/move tickets too -> pings Dev
+                moved = update_ticket(store, pm, 101, {"state": "active"})
+                assert moved["state"] == "active"
+                assert len(sent) == 2 and sent[1][0] == "5313317316"
 
                 # Dev moves to Resolved -> pings PM
                 updated = update_ticket(store, dev, 101, {"state": "resolved"})
                 assert updated["state"] == "resolved"
-                assert len(sent) == 2 and sent[1][0] == "7340791476"
+                assert len(sent) == 3 and sent[2][0] == "7340791476"
 
                 # PM comments -> pings Dev
                 commented = add_comment(store, pm, 101, {"body": "Looks good now"})
                 assert len(commented["comments"]) == 1
-                assert len(sent) == 3 and sent[2][0] == "5313317316"
+                assert len(sent) == 4 and sent[3][0] == "5313317316"
 
                 # PM signs off -> Closed -> pings Dev
                 closed = update_ticket(store, pm, 101, {"state": "closed"})
                 assert closed["state"] == "closed"
-                assert len(sent) == 4 and sent[3][0] == "5313317316"
+                assert len(sent) == 5 and sent[4][0] == "5313317316"
 
                 # Reject unsafe URL schemes
                 try:
