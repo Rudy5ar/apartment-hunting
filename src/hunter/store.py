@@ -46,7 +46,12 @@ class BlobStore:
         self._pathname = pathname
         self._dirty = False
         try:
-            result = blob.get_blob(pathname, access="private")
+            try:
+                result = blob.get_blob(pathname, access="private", use_cache=False)
+            except TypeError:
+                meta = blob.head_blob(pathname)
+                sep = "&" if "?" in meta.url else "?"
+                result = blob.get_blob(f"{meta.url}{sep}cache=0", access="private")
             data = json.loads(result.body.decode("utf-8"))
         except blob.BlobNotFoundError:
             data = {}

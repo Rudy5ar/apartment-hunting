@@ -75,7 +75,12 @@ class BlobTicketStore:
 
     def load(self) -> dict[str, Any]:
         try:
-            result = self._blob.get_blob(self._pathname, access="private")
+            try:
+                result = self._blob.get_blob(self._pathname, access="private", use_cache=False)
+            except TypeError:
+                meta = self._blob.head_blob(self._pathname)
+                sep = "&" if "?" in meta.url else "?"
+                result = self._blob.get_blob(f"{meta.url}{sep}cache=0", access="private")
             return json.loads(result.body.decode("utf-8"))
         except self._blob.BlobNotFoundError:
             return {"next_id": 101, "tickets": []}
