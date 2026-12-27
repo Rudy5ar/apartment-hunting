@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Apartment Hunter — Bug and filter tracker.">
+<meta name="description" content="Apartment Hunter — Bug tracker.">
 <title>apartment-hunter · boards</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2322ABA0'/><rect x='7' y='8' width='5' height='16' rx='1.5' fill='%23071414'/><rect x='13.5' y='8' width='5' height='11' rx='1.5' fill='%23071414'/><rect x='20' y='8' width='5' height='14' rx='1.5' fill='%23071414'/></svg>">
 <style>
@@ -100,7 +100,6 @@ button { cursor: pointer; }
 }
 .skip-link:focus { left: 12px; }
 
-/* App Shell */
 .shell {
   display: flex;
   flex-direction: column;
@@ -132,7 +131,6 @@ button { cursor: pointer; }
   gap: 8px;
   font-size: 12px;
   color: var(--ink-2);
-  overflow: hidden;
   white-space: nowrap;
 }
 .meta-sep { color: var(--line); }
@@ -190,7 +188,7 @@ button { cursor: pointer; }
 .btn.danger:hover:not(:disabled) { background: var(--err-soft); border-color: var(--err); }
 .btn:disabled { opacity: 0.5; cursor: default; }
 
-/* Sub-toolbar on canvas */
+/* Toolbar */
 .boardbar {
   flex: none;
   padding: 0 12px 12px;
@@ -200,7 +198,7 @@ button { cursor: pointer; }
   flex-wrap: wrap;
 }
 .boardbar[hidden] { display: none; }
-.search-wrap { position: relative; flex: 1 1 220px; max-width: 320px; }
+.search-wrap { position: relative; flex: 1 1 200px; max-width: 300px; }
 .search-wrap input {
   width: 100%;
   border: 1px solid var(--line);
@@ -233,6 +231,7 @@ button { cursor: pointer; }
   padding: 3px;
   border-radius: 999px;
 }
+.seg.inner { background: var(--rail); }
 .seg-btn {
   border: 0;
   background: transparent;
@@ -241,9 +240,6 @@ button { cursor: pointer; }
   border-radius: 999px;
   font-size: 12px;
   font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
   white-space: nowrap;
   transition: background 200ms var(--ease), color 200ms var(--ease);
 }
@@ -254,8 +250,6 @@ button { cursor: pointer; }
   font-weight: 600;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
 }
-.seg-n { font: 600 11px var(--font-mono); color: var(--ink-3); }
-.seg-btn.on .seg-n { color: var(--accent); }
 
 /* Inline Compose Panel */
 .compose-wrap {
@@ -268,17 +262,17 @@ button { cursor: pointer; }
   padding: 16px;
 }
 .compose-wrap[hidden] { display: none; }
-.compose-grid { max-width: 960px; display: grid; gap: 12px; }
-.compose-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.compose-grid { max-width: 820px; display: grid; gap: 12px; }
+.compose-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
 .fld {
   display: grid;
   gap: 4px;
   font-size: 12px;
   font-weight: 600;
   color: var(--ink-2);
-  flex: 1 1 220px;
+  flex: 1 1 200px;
 }
-.fld.compact { flex: 0 1 170px; }
+.fld.compact { flex: 0 1 155px; }
 .fld input, .fld select, .fld textarea {
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
@@ -288,12 +282,12 @@ button { cursor: pointer; }
   width: 100%;
   font-size: 13px;
 }
-.fld textarea { border-radius: var(--r-md); min-height: 72px; resize: vertical; font-size: 14px; }
+.fld textarea { border-radius: var(--r-md); min-height: 70px; resize: vertical; font-size: 14px; }
 .fld input:focus, .fld select:focus, .fld textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 .opt { font-weight: 400; color: var(--ink-3); }
 .compose-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-/* Banner */
+/* Error Banner */
 .banner {
   flex: none;
   margin: 0 12px 12px;
@@ -335,7 +329,6 @@ button { cursor: pointer; }
   border-color: var(--accent);
   background: color-mix(in srgb, var(--panel) 88%, var(--accent) 12%);
 }
-
 .col-head {
   flex: none;
   padding: 12px 14px;
@@ -344,11 +337,7 @@ button { cursor: pointer; }
   align-items: center;
   gap: 8px;
 }
-.col-name {
-  margin: 0;
-  font: 600 14px/1.2 var(--font-display);
-  color: var(--ink);
-}
+.col-name { margin: 0; font: 600 14px/1.2 var(--font-display); color: var(--ink); }
 .col-count {
   margin-left: auto;
   font: 600 11px var(--font-mono);
@@ -357,7 +346,6 @@ button { cursor: pointer; }
   padding: 2px 8px;
   border-radius: 999px;
 }
-
 .col-body {
   flex: 1;
   min-height: 0;
@@ -372,9 +360,8 @@ button { cursor: pointer; }
 .dot-new { background: var(--warn); }
 .dot-active { background: var(--accent); }
 .dot-resolved { background: var(--ok); }
-.dot-closed { background: var(--ink-3); }
 
-/* Draggable Kanban Card */
+/* Draggable Card */
 .card {
   width: 100%;
   text-align: left;
@@ -388,25 +375,15 @@ button { cursor: pointer; }
   user-select: none;
   transition: background 200ms var(--ease), border-color 200ms var(--ease), transform 220ms var(--ease), opacity 200ms var(--ease);
 }
-.card:hover {
-  background: var(--surface);
-  border-color: var(--ink-3);
-  transform: translateY(-1px);
-}
+.card:hover { background: var(--surface); border-color: var(--ink-3); transform: translateY(-1px); }
 .card:active { cursor: grabbing; }
 .card.dragging { opacity: 0.4; transform: scale(0.98); }
 
-.card-top {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-}
+.card-top { display: flex; align-items: center; gap: 6px; font-size: 12px; }
 .card-id { font-family: var(--font-mono); color: var(--ink-3); }
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
   padding: 2px 8px;
   border-radius: 999px;
   font-size: 11px;
@@ -415,7 +392,8 @@ button { cursor: pointer; }
   color: var(--ink-2);
 }
 .pill.bug { background: var(--err-soft); color: var(--err); }
-.pill.request { background: var(--calm-soft); color: var(--calm); }
+.pill.feature { background: var(--calm-soft); color: var(--calm); }
+.pill.nitpick { background: var(--surface); color: var(--ink-2); }
 .pill.p1 { background: var(--err-soft); color: var(--err); font-weight: 600; }
 .pill.p2 { background: var(--warn-soft); color: var(--warn); font-weight: 600; }
 .card-prio { margin-left: auto; }
@@ -429,7 +407,6 @@ button { cursor: pointer; }
   word-break: break-word;
   text-wrap: pretty;
 }
-
 .card-desc {
   margin: 0;
   font-size: 12px;
@@ -440,7 +417,6 @@ button { cursor: pointer; }
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-
 .card-foot {
   display: flex;
   align-items: center;
@@ -453,14 +429,14 @@ button { cursor: pointer; }
 .card-time { margin-left: auto; font-family: var(--font-mono); }
 
 .col-empty {
-  padding: 28px 12px;
+  padding: 24px 12px;
   text-align: center;
   color: var(--ink-3);
   font-size: 12px;
   border: 1px dashed var(--line);
   border-radius: var(--r-md);
 }
-.col-empty p { margin: 0 0 10px; }
+.col-empty p { margin: 0 0 8px; }
 
 /* Skeleton */
 .skel-card {
@@ -482,7 +458,7 @@ button { cursor: pointer; }
 .skel-bar.w60 { width: 60%; }
 @keyframes skelPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
-/* Floating Slide-over Detail Drawer (bugwatch style) */
+/* Compact Floating Detail Drawer */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -497,7 +473,7 @@ button { cursor: pointer; }
 .drawer-backdrop.on { opacity: 1; pointer-events: auto; }
 
 .drawer {
-  width: min(620px, calc(100vw - 24px));
+  width: min(500px, calc(100vw - 24px));
   height: calc(100% - 24px);
   margin: 12px;
   background: var(--panel);
@@ -514,9 +490,8 @@ button { cursor: pointer; }
 
 .drawer-head {
   flex: none;
-  padding: 14px 18px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--line);
-  background: var(--rail);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -524,126 +499,87 @@ button { cursor: pointer; }
 .drawer-body {
   flex: 1;
   overflow-y: auto;
-  padding: 24px 28px 36px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-.kicker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 12px;
-  color: var(--ink-2);
-}
 .drawer-title {
-  font: 700 26px/1.22 var(--font-display);
+  margin: 0;
+  font: 700 22px/1.25 var(--font-display);
   letter-spacing: -0.02em;
-  margin: 8px 0 0;
   text-wrap: balance;
 }
 
-.status-box {
-  margin-top: 18px;
-  border: 1px solid var(--line);
-  background: var(--rail);
-  border-radius: var(--r-lg);
-  padding: 16px;
+/* Compact inline property rows */
+.props {
   display: grid;
-  gap: 12px;
+  gap: 10px;
+  padding: 12px;
+  background: var(--rail);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
 }
-.status-box.st-new { background: var(--warn-soft); border-color: transparent; }
-.status-box.st-active { background: var(--accent-soft); border-color: transparent; }
-.status-box.st-resolved { background: var(--ok-soft); border-color: transparent; }
-.status-box.st-closed { background: var(--rail); }
-.status-head { display: flex; align-items: flex-start; gap: 10px; }
-.status-head .dot { width: 10px; height: 10px; margin-top: 6px; }
-.status-title { font: 600 15px/1.35 var(--font-display); color: var(--ink); }
-.status-detail { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
-.status-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-
-.section {
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
-.sec-label { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0 0 10px; }
-.desc-text { margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
-
-.listing-pill {
-  display: inline-flex;
+.prop-row {
+  display: flex;
   align-items: center;
-  max-width: 100%;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 13px;
-  font-family: var(--font-mono);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  gap: 10px;
+  flex-wrap: wrap;
 }
-.listing-pill:hover { background: var(--surface-hover); border-color: var(--accent); }
-
-.prio-row { display: flex; gap: 6px; flex-wrap: wrap; }
-.prio-pill {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink-2);
-  padding: 5px 12px;
-  border-radius: 999px;
+.prop-lbl {
+  width: 66px;
+  flex: none;
   font-size: 12px;
-  font-weight: 500;
-  transition: background 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease);
+  font-weight: 600;
+  color: var(--ink-3);
 }
-.prio-pill:hover { background: var(--surface-hover); color: var(--ink); }
-.prio-pill.on { background: var(--raised); border-color: var(--accent); color: var(--ink); font-weight: 600; }
 
-.comments { display: grid; gap: 8px; margin-bottom: 14px; }
+.sec-label { font-size: 12px; font-weight: 600; color: var(--ink-3); margin: 0 0 6px; }
+.desc-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.desc-text a { color: var(--accent); text-decoration: none; word-break: break-all; }
+.desc-text a:hover { text-decoration: underline; }
+.desc-empty { color: var(--ink-3); font-size: 13px; margin: 0; }
+
+/* Comments */
+.comments-wrap {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  display: grid;
+  gap: 10px;
+}
+.comments { display: grid; gap: 6px; }
 .comment-card {
   background: var(--rail);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  padding: 12px 14px;
+  padding: 10px 12px;
 }
-.comment-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 12px; }
+.comment-head { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; font-size: 12px; }
 .comment-author { font-weight: 600; color: var(--ink); }
-.comment-role { color: var(--ink-3); }
 .comment-time { margin-left: auto; font-family: var(--font-mono); color: var(--ink-3); }
-.comment-body { margin: 0; font-size: 14px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+.comment-body { margin: 0; font-size: 13.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
 
-.reply-box {
-  background: var(--rail);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  padding: 12px;
-  display: grid;
-  gap: 10px;
-}
-.reply-box textarea {
+.reply-form { display: grid; gap: 8px; }
+.reply-form textarea {
   width: 100%;
-  min-height: 72px;
+  min-height: 60px;
   resize: vertical;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  padding: 10px 12px;
-  background: var(--panel);
+  padding: 8px 12px;
+  background: var(--rail);
   color: var(--ink);
-  font-size: 14px;
+  font-size: 13.5px;
 }
-.reply-box textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
-.reply-presets { display: flex; gap: 6px; flex-wrap: wrap; }
-.preset-chip {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink-2);
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-}
-.preset-chip:hover { background: var(--surface-hover); color: var(--ink); }
+.reply-form textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 .reply-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
 /* Locked */
@@ -692,18 +628,10 @@ button { cursor: pointer; }
   .topbar .btn.ghost.sm { padding: 6px 8px; }
   .boardbar { padding: 0 12px 10px; }
   .search-wrap { max-width: none; }
-  .board {
-    grid-template-columns: 1fr;
-    padding: 0 12px 24px;
-  }
-  .col { min-height: 140px; }
-  .drawer {
-    width: calc(100vw - 16px);
-    height: calc(100% - 16px);
-    margin: 8px;
-  }
-  .drawer-body { padding: 18px 16px 28px; }
-  .drawer-title { font-size: 22px; }
+  .board { grid-template-columns: 1fr; padding: 0 12px 24px; }
+  .col { min-height: 120px; }
+  .drawer { width: calc(100vw - 16px); height: calc(100% - 16px); margin: 8px; }
+  .drawer-body { padding: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -730,9 +658,7 @@ button { cursor: pointer; }
     </div>
     <div class="top-meta" id="topMeta" hidden>
       <span class="meta-sep">·</span>
-      <span><span class="meta-dot"></span><span id="metaStats">Sprint 1</span></span>
-      <span class="meta-sep">·</span>
-      <span>Drag cards between columns</span>
+      <span><span class="meta-dot"></span><span id="metaStats">0 open</span></span>
     </div>
     <div class="grow"></div>
     <span class="role-chip" id="roleChip" hidden>
@@ -740,45 +666,40 @@ button { cursor: pointer; }
       <span id="roleLabel"></span>
     </span>
     <button class="btn ghost sm" id="themeBtn" type="button" aria-label="Switch to light theme">Light</button>
-    <button class="btn primary sm" id="openCompose" type="button" hidden>+ Report bug</button>
+    <button class="btn primary sm" id="openCompose" type="button" hidden>+ New</button>
   </header>
 
   <div class="compose-wrap" id="composeWrap" hidden>
     <form class="compose-grid" id="composeForm" novalidate>
       <div class="compose-row">
         <label class="fld compact">
-          <span>Type</span>
+          <span>Category</span>
           <select id="fType" name="type">
             <option value="bug">Bug</option>
-            <option value="request">Filter change</option>
+            <option value="feature">Feature</option>
+            <option value="nitpick">Nitpick</option>
           </select>
         </label>
         <label class="fld compact">
           <span>Priority</span>
           <select id="fPriority" name="priority">
-            <option value="1">P1 · Drop everything</option>
-            <option value="2" selected>P2 · High</option>
-            <option value="3">P3 · Normal</option>
-            <option value="4">P4 · Whenever</option>
+            <option value="1">1 · Critical</option>
+            <option value="2" selected>2 · High</option>
+            <option value="3">3 · Normal</option>
+            <option value="4">4 · Low</option>
           </select>
         </label>
         <label class="fld">
           <span>Title</span>
-          <input id="fTitle" name="title" maxlength="200" placeholder="Unfurnished listing slipped through from 4zida" autocomplete="off" required>
-        </label>
-      </div>
-      <div class="compose-row">
-        <label class="fld">
-          <span>Listing link <span class="opt">Optional</span></span>
-          <input id="fUrl" name="listing_url" class="mono" type="url" maxlength="500" placeholder="https://www.4zida.rs/..." autocomplete="off">
+          <input id="fTitle" name="title" maxlength="200" placeholder="Short summary" autocomplete="off" required>
         </label>
       </div>
       <label class="fld">
-        <span>Details <span class="opt">Optional</span></span>
-        <textarea id="fDesc" name="description" maxlength="4000" placeholder="What went wrong, or which filter should change?"></textarea>
+        <span>Description <span class="opt">Optional — paste any listing link here</span></span>
+        <textarea id="fDesc" name="description" maxlength="4000" placeholder="What happened, or what should change?"></textarea>
       </label>
       <div class="compose-actions">
-        <button class="btn primary sm" id="composeSubmit" type="submit">Create work item</button>
+        <button class="btn primary sm" id="composeSubmit" type="submit">Create</button>
         <button class="btn sm" id="composeCancel" type="button">Cancel</button>
         <span class="hint err" id="composeErr"></span>
       </div>
@@ -792,13 +713,14 @@ button { cursor: pointer; }
 
   <div class="boardbar" id="boardbar" hidden>
     <div class="search-wrap">
-      <input id="search" type="search" placeholder="Filter by ID, title…" aria-label="Filter work items" autocomplete="off">
+      <input id="search" type="search" placeholder="Filter by ID, title…" aria-label="Filter items" autocomplete="off">
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
     </div>
-    <div class="seg" id="typeSeg" role="group" aria-label="Filter by type">
+    <div class="seg" id="typeSeg" role="group" aria-label="Filter by category">
       <button type="button" class="seg-btn on" data-type="all">All</button>
-      <button type="button" class="seg-btn" data-type="bug">Bugs</button>
-      <button type="button" class="seg-btn" data-type="request">Filter changes</button>
+      <button type="button" class="seg-btn" data-type="bug">Bug</button>
+      <button type="button" class="seg-btn" data-type="feature">Feature</button>
+      <button type="button" class="seg-btn" data-type="nitpick">Nitpick</button>
     </div>
     <div class="grow"></div>
     <button type="button" class="btn ghost sm" id="refreshBtn">Refresh</button>
@@ -813,7 +735,7 @@ button { cursor: pointer; }
         <rect x="20" y="8" width="5" height="14" rx="1.5" fill="var(--on-accent)"/>
       </svg>
       <h1>Private board</h1>
-      <p>Open this page using your private board link to view and file work items.</p>
+      <p>Open this page using your private board link.</p>
     </div>
   </div>
 
@@ -847,13 +769,14 @@ button { cursor: pointer; }
   </main>
 </div>
 
-<!-- Floating Slide-over Detail Drawer -->
-<div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-label="Work item details">
+<!-- Compact Floating Detail Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-label="Item details">
   <div class="drawer">
     <div class="drawer-head">
       <strong class="mono" id="drawerId">#101</strong>
       <span class="hint" id="drawerMeta"></span>
       <span class="grow"></span>
+      <button class="btn danger sm" id="drawerDelete" type="button" hidden>Delete</button>
       <button class="btn sm" id="closeDrawer" type="button">Close</button>
     </div>
     <div class="drawer-body" id="drawerBody"></div>
@@ -868,24 +791,24 @@ button { cursor: pointer; }
   const THEME_STORAGE = "ah_board_theme_v1";
 
   const COLUMNS = [
-    { id: "new", label: "New", dot: "dot-new", box: "st-new", title: "New", detail: "Reported and waiting for developer." },
-    { id: "active", label: "Active", dot: "dot-active", box: "st-active", title: "Active", detail: "Petar is working on this." },
-    { id: "resolved", label: "Resolved", dot: "dot-resolved", box: "st-resolved", title: "Resolved", detail: "Fixed and shipped." },
+    { id: "new", label: "New" },
+    { id: "active", label: "Active" },
+    { id: "resolved", label: "Resolved" },
   ];
   const COL_MAP = Object.fromEntries(COLUMNS.map((c) => [c.id, c]));
 
-  const PRIO_LABEL = {
-    1: "P1 · Drop everything",
-    2: "P2 · High",
-    3: "P3 · Normal",
-    4: "P4 · Whenever",
-  };
+  const TYPES = [
+    { id: "bug", label: "Bug" },
+    { id: "feature", label: "Feature" },
+    { id: "nitpick", label: "Nitpick" },
+  ];
+  const TYPE_MAP = { bug: "Bug", feature: "Feature", nitpick: "Nitpick", request: "Feature" };
 
-  const DEV_PRESETS = [
-    "Fixed in prod",
-    "Looking into it",
-    "Can you paste the listing link?",
-    "Works on my machine",
+  const PRIORITIES = [
+    { id: 1, label: "1 · Critical" },
+    { id: 2, label: "2" },
+    { id: 3, label: "3" },
+    { id: 4, label: "4" },
   ];
 
   let boardKey = "";
@@ -897,6 +820,10 @@ button { cursor: pointer; }
   let draggingId = null;
 
   const $ = (id) => document.getElementById(id);
+
+  function normType(raw) {
+    return raw === "request" ? "feature" : (raw || "bug");
+  }
 
   function applyTheme(theme) {
     if (theme === "light") {
@@ -932,7 +859,7 @@ button { cursor: pointer; }
     el.textContent = msg;
     el.classList.add("on");
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.remove("on"), 2400);
+    toast._t = setTimeout(() => el.classList.remove("on"), 2200);
   }
 
   function showBanner(msg) {
@@ -953,6 +880,23 @@ button { cursor: pointer; }
     if (s < 3600) return `${Math.floor(s / 60)}m`;
     if (s < 86400) return `${Math.floor(s / 3600)}h`;
     return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  }
+
+  function appendLinkedText(container, text) {
+    const urlRe = /(https?:\/\/[^\s]+)/g;
+    let last = 0;
+    let m;
+    while ((m = urlRe.exec(text)) !== null) {
+      if (m.index > last) container.appendChild(document.createTextNode(text.slice(last, m.index)));
+      const a = document.createElement("a");
+      a.href = m[0];
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = m[0];
+      container.appendChild(a);
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) container.appendChild(document.createTextNode(text.slice(last)));
   }
 
   async function api(path, opts = {}) {
@@ -976,9 +920,10 @@ button { cursor: pointer; }
   function visibleTickets() {
     const q = query.trim().toLowerCase();
     return tickets.filter((t) => {
-      if (typeFilter !== "all" && t.type !== typeFilter) return false;
+      const kind = normType(t.type);
+      if (typeFilter !== "all" && kind !== typeFilter) return false;
       if (!q) return true;
-      const hay = `#${t.id} ${t.title} ${t.description || ""} p${t.priority} ${t.type}`.toLowerCase();
+      const hay = `#${t.id} ${t.title} ${t.description || ""} p${t.priority} ${kind}`.toLowerCase();
       return hay.includes(q);
     });
   }
@@ -987,13 +932,10 @@ button { cursor: pointer; }
     COLUMNS.forEach((c) => {
       const list = document.querySelector(`[data-list="${c.id}"]`);
       list.replaceChildren();
-      const n = c.id === "new" ? 2 : 1;
-      for (let i = 0; i < n; i++) {
-        const s = document.createElement("div");
-        s.className = "skel-card";
-        s.innerHTML = '<div class="skel-bar w40"></div><div class="skel-bar w85"></div><div class="skel-bar w60"></div>';
-        list.appendChild(s);
-      }
+      const s = document.createElement("div");
+      s.className = "skel-card";
+      s.innerHTML = '<div class="skel-bar w40"></div><div class="skel-bar w85"></div><div class="skel-bar w60"></div>';
+      list.appendChild(s);
     });
   }
 
@@ -1005,22 +947,21 @@ button { cursor: pointer; }
 
     COLUMNS.forEach((c) => {
       const items = vis.filter((t) => t.state === c.id);
-      const countEl = document.querySelector(`[data-count="${c.id}"]`);
+      document.querySelector(`[data-count="${c.id}"]`).textContent = String(items.length);
       const listEl = document.querySelector(`[data-list="${c.id}"]`);
-      countEl.textContent = String(items.length);
       listEl.replaceChildren();
 
       if (!items.length) {
         const empty = document.createElement("div");
         empty.className = "col-empty";
         const p = document.createElement("p");
-        p.textContent = c.id === "new" && !query ? "No bugs reported yet." : `Drop items here`;
+        p.textContent = c.id === "new" && !query ? "Nothing reported yet." : "Drop items here";
         empty.appendChild(p);
         if (c.id === "new" && !query) {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "btn primary sm";
-          btn.textContent = "+ Report bug";
+          btn.textContent = "+ New";
           btn.addEventListener("click", () => toggleCompose(true));
           empty.appendChild(btn);
         }
@@ -1029,6 +970,7 @@ button { cursor: pointer; }
       }
 
       items.forEach((t) => {
+        const kind = normType(t.type);
         const card = document.createElement("div");
         card.className = "card";
         card.setAttribute("role", "button");
@@ -1063,12 +1005,12 @@ button { cursor: pointer; }
         idEl.textContent = `#${t.id}`;
 
         const typePill = document.createElement("span");
-        typePill.className = `pill ${t.type === "request" ? "request" : "bug"}`;
-        typePill.textContent = t.type === "request" ? "Filter" : "Bug";
+        typePill.className = `pill ${kind}`;
+        typePill.textContent = TYPE_MAP[kind] || "Bug";
 
         const prio = document.createElement("span");
         prio.className = `pill card-prio ${t.priority === 1 ? "p1" : t.priority === 2 ? "p2" : ""}`;
-        prio.textContent = `P${t.priority}`;
+        prio.textContent = t.priority === 1 ? "P1 · Critical" : `P${t.priority}`;
 
         top.append(idEl, typePill, prio);
 
@@ -1092,7 +1034,7 @@ button { cursor: pointer; }
         const cCount = (t.comments || []).length;
         if (cCount > 0) {
           const cm = document.createElement("span");
-          cm.textContent = `· ${cCount} ${cCount === 1 ? "note" : "notes"}`;
+          cm.textContent = `· ${cCount} ${cCount === 1 ? "comment" : "comments"}`;
           foot.appendChild(cm);
         }
         const tm = document.createElement("span");
@@ -1106,36 +1048,16 @@ button { cursor: pointer; }
     });
   }
 
-  async function moveTicket(id, newState) {
+  async function patchTicket(id, body, msg) {
     const prev = tickets.find((t) => t.id === id);
-    if (!prev || prev.state === newState) return;
-    const prevState = prev.state;
+    if (!prev) return;
+    const prevCopy = { ...prev };
 
-    // Optimistic update so drag feels instant
-    tickets = tickets.map((t) => (t.id === id ? { ...t, state: newState } : t));
+    // Optimistic update
+    tickets = tickets.map((t) => (t.id === id ? { ...t, ...body } : t));
     renderBoard();
     if (openId === id) renderDrawer(id);
 
-    clearBanner();
-    try {
-      const res = await api(`/api/tickets/${id}`, {
-        method: "PATCH",
-        body: JSON.stringify({ state: newState }),
-      });
-      tickets = tickets.map((t) => (t.id === id ? res.ticket : t));
-      renderBoard();
-      if (openId === id) renderDrawer(id);
-      toast(`#${id} moved to ${COL_MAP[newState].label}`);
-    } catch (err) {
-      // Roll back on failure
-      tickets = tickets.map((t) => (t.id === id ? { ...t, state: prevState } : t));
-      renderBoard();
-      if (openId === id) renderDrawer(id);
-      showBanner(err.message);
-    }
-  }
-
-  async function patchTicket(id, body, msg) {
     clearBanner();
     try {
       const res = await api(`/api/tickets/${id}`, {
@@ -1147,6 +1069,9 @@ button { cursor: pointer; }
       if (openId === id) renderDrawer(id);
       toast(msg);
     } catch (err) {
+      tickets = tickets.map((t) => (t.id === id ? prevCopy : t));
+      renderBoard();
+      if (openId === id) renderDrawer(id);
       showBanner(err.message);
     }
   }
@@ -1164,79 +1089,51 @@ button { cursor: pointer; }
     document.body.classList.remove("drawer-open");
   }
 
+  function makeSegRow(label, options, current, onPick) {
+    const row = document.createElement("div");
+    row.className = "prop-row";
+    const lbl = document.createElement("span");
+    lbl.className = "prop-lbl";
+    lbl.textContent = label;
+    const seg = document.createElement("div");
+    seg.className = "seg inner";
+    options.forEach((opt) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `seg-btn${opt.id === current ? " on" : ""}`;
+      b.textContent = opt.label;
+      b.addEventListener("click", () => {
+        if (opt.id !== current) onPick(opt.id);
+      });
+      seg.appendChild(b);
+    });
+    row.append(lbl, seg);
+    return row;
+  }
+
   function renderDrawer(id) {
     const t = tickets.find((x) => x.id === id);
     if (!t) {
       closeDrawer();
       return;
     }
-    const st = COL_MAP[t.state] || COLUMNS[0];
+    const kind = normType(t.type);
     $("drawerId").textContent = `#${t.id}`;
-    $("drawerMeta").textContent = `${t.type === "request" ? "Filter change" : "Bug"} · Filed by ${t.reporter}`;
+    $("drawerMeta").textContent = `${t.reporter} · ${relTime(t.created_at)}`;
 
-    const body = $("drawerBody");
-    body.replaceChildren();
-
-    const kicker = document.createElement("div");
-    kicker.className = "kicker";
-    const typePill = document.createElement("span");
-    typePill.className = `pill ${t.type === "request" ? "request" : "bug"}`;
-    typePill.textContent = t.type === "request" ? "Filter change" : "Bug";
-    const prioPill = document.createElement("span");
-    prioPill.className = `pill ${t.priority === 1 ? "p1" : t.priority === 2 ? "p2" : ""}`;
-    prioPill.textContent = PRIO_LABEL[t.priority] || `P${t.priority}`;
-    const when = document.createElement("span");
-    when.textContent = relTime(t.created_at);
-    kicker.append(typePill, prioPill, when);
-
-    const h = document.createElement("h1");
-    h.className = "drawer-title";
-    h.textContent = t.title;
-    body.append(kicker, h);
-
-    // Status box with quick column-move pills
-    const sbox = document.createElement("div");
-    sbox.className = `status-box ${st.box}`;
-    const shead = document.createElement("div");
-    shead.className = "status-head";
-    const sdot = document.createElement("span");
-    sdot.className = `dot ${st.dot}`;
-    const stxt = document.createElement("div");
-    const stitle = document.createElement("div");
-    stitle.className = "status-title";
-    stitle.textContent = st.title;
-    const sdet = document.createElement("div");
-    sdet.className = "status-detail";
-    sdet.textContent = st.detail;
-    stxt.append(stitle, sdet);
-    shead.append(sdot, stxt);
-    sbox.appendChild(shead);
-
-    const sact = document.createElement("div");
-    sact.className = "status-actions";
-    COLUMNS.forEach((col) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = `btn sm${col.id === t.state ? " primary" : ""}`;
-      b.textContent = col.label;
-      b.disabled = col.id === t.state;
-      b.addEventListener("click", () => moveTicket(t.id, col.id));
-      sact.appendChild(b);
-    });
-
+    const delBtn = $("drawerDelete");
     if (actor && actor.role === "dev") {
-      const del = document.createElement("button");
-      del.type = "button";
-      del.className = "btn sm danger";
-      del.style.marginLeft = "auto";
-      del.textContent = "Delete";
-      del.addEventListener("click", async () => {
-        if (del.dataset.ok !== "1") {
-          del.dataset.ok = "1";
-          del.textContent = "Confirm delete";
+      delBtn.hidden = false;
+      delBtn.disabled = false;
+      delBtn.dataset.ok = "";
+      delBtn.textContent = "Delete";
+      delBtn.onclick = async () => {
+        if (delBtn.dataset.ok !== "1") {
+          delBtn.dataset.ok = "1";
+          delBtn.textContent = "Confirm";
           return;
         }
-        del.disabled = true;
+        delBtn.disabled = true;
         try {
           await api(`/api/tickets/${t.id}`, { method: "DELETE" });
           tickets = tickets.filter((x) => x.id !== t.id);
@@ -1245,77 +1142,74 @@ button { cursor: pointer; }
           toast(`Deleted #${t.id}`);
         } catch (err) {
           showBanner(err.message);
-          del.disabled = false;
+          delBtn.disabled = false;
         }
-      });
-      sact.appendChild(del);
+      };
+    } else {
+      delBtn.hidden = true;
     }
 
-    sbox.appendChild(sact);
-    body.appendChild(sbox);
+    const body = $("drawerBody");
+    body.replaceChildren();
 
-    if (t.listing_url && /^https?:\/\//i.test(t.listing_url)) {
-      const sec = document.createElement("div");
-      sec.className = "section";
-      const lbl = document.createElement("div");
-      lbl.className = "sec-label";
-      lbl.textContent = "Attached listing";
-      const a = document.createElement("a");
-      a.className = "listing-pill";
-      a.href = t.listing_url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = t.listing_url;
-      sec.append(lbl, a);
-      body.appendChild(sec);
-    }
+    const h = document.createElement("h1");
+    h.className = "drawer-title";
+    h.textContent = t.title;
+    body.appendChild(h);
 
-    if (t.description) {
-      const sec = document.createElement("div");
-      sec.className = "section";
-      const lbl = document.createElement("div");
-      lbl.className = "sec-label";
-      lbl.textContent = "Details";
+    // Compact controls: Status, Category, Priority
+    const props = document.createElement("div");
+    props.className = "props";
+    props.appendChild(
+      makeSegRow("Status", COLUMNS, t.state, (st) =>
+        patchTicket(t.id, { state: st }, `Moved to ${COL_MAP[st].label}`)
+      )
+    );
+    props.appendChild(
+      makeSegRow("Category", TYPES, kind, (tp) =>
+        patchTicket(t.id, { type: tp }, `Set to ${TYPE_MAP[tp]}`)
+      )
+    );
+    props.appendChild(
+      makeSegRow("Priority", PRIORITIES, t.priority, (pr) =>
+        patchTicket(t.id, { priority: pr }, `Priority P${pr}`)
+      )
+    );
+    body.appendChild(props);
+
+    // Description (+ any legacy listing_url)
+    const descWrap = document.createElement("div");
+    const descLbl = document.createElement("div");
+    descLbl.className = "sec-label";
+    descLbl.textContent = "Description";
+    descWrap.appendChild(descLbl);
+
+    const combined = [t.description, t.listing_url].filter(Boolean).join("\n\n");
+    if (combined) {
       const p = document.createElement("p");
       p.className = "desc-text";
-      p.textContent = t.description;
-      sec.append(lbl, p);
-      body.appendChild(sec);
+      appendLinkedText(p, combined);
+      descWrap.appendChild(p);
+    } else {
+      const p = document.createElement("p");
+      p.className = "desc-empty";
+      p.textContent = "No description.";
+      descWrap.appendChild(p);
     }
+    body.appendChild(descWrap);
 
-    // Priority
-    const pSec = document.createElement("div");
-    pSec.className = "section";
-    const pLbl = document.createElement("div");
-    pLbl.className = "sec-label";
-    pLbl.textContent = "Priority";
-    const pRow = document.createElement("div");
-    pRow.className = "prio-row";
-    [1, 2, 3, 4].forEach((p) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = `prio-pill${t.priority === p ? " on" : ""}`;
-      b.textContent = PRIO_LABEL[p];
-      b.addEventListener("click", () => {
-        if (t.priority !== p) patchTicket(t.id, { priority: p }, `Priority set to P${p}`);
-      });
-      pRow.appendChild(b);
-    });
-    pSec.append(pLbl, pRow);
-    body.appendChild(pSec);
-
-    // Discussion
-    const dSec = document.createElement("div");
-    dSec.className = "section";
-    const dLbl = document.createElement("div");
-    dLbl.className = "sec-label";
+    // Comments
+    const cWrap = document.createElement("div");
+    cWrap.className = "comments-wrap";
     const cList = t.comments || [];
-    dLbl.textContent = cList.length ? `Discussion (${cList.length})` : "Discussion";
-    dSec.appendChild(dLbl);
+    const cLbl = document.createElement("div");
+    cLbl.className = "sec-label";
+    cLbl.textContent = cList.length ? `Comments (${cList.length})` : "Comments";
+    cWrap.appendChild(cLbl);
 
     if (cList.length) {
-      const wrap = document.createElement("div");
-      wrap.className = "comments";
+      const list = document.createElement("div");
+      list.className = "comments";
       cList.forEach((c) => {
         const card = document.createElement("div");
         card.className = "comment-card";
@@ -1324,48 +1218,24 @@ button { cursor: pointer; }
         const auth = document.createElement("span");
         auth.className = "comment-author";
         auth.textContent = c.author || "Unknown";
-        const role = document.createElement("span");
-        role.className = "comment-role";
-        role.textContent = c.role === "dev" ? "Dev" : "PM";
         const tm = document.createElement("span");
         tm.className = "comment-time";
         tm.textContent = relTime(c.created_at);
-        head.append(auth, role, tm);
+        head.append(auth, tm);
         const cp = document.createElement("p");
         cp.className = "comment-body";
-        cp.textContent = c.body;
+        appendLinkedText(cp, c.body || "");
         card.append(head, cp);
-        wrap.appendChild(card);
+        list.appendChild(card);
       });
-      dSec.appendChild(wrap);
+      cWrap.appendChild(list);
     }
 
     const rForm = document.createElement("form");
-    rForm.className = "reply-box";
-
-    if (actor && actor.role === "dev") {
-      const presets = document.createElement("div");
-      presets.className = "reply-presets";
-      DEV_PRESETS.forEach((txt) => {
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "preset-chip";
-        chip.textContent = txt;
-        chip.addEventListener("click", () => {
-          rInput.value = txt;
-          rInput.focus();
-        });
-        presets.appendChild(chip);
-      });
-      rForm.appendChild(presets);
-    }
-
+    rForm.className = "reply-form";
     const rInput = document.createElement("textarea");
-    rInput.placeholder = actor && actor.role === "pm"
-      ? "Add a note — Petar gets pinged on Telegram…"
-      : "Add a dev update — Svetlana gets pinged on Telegram…";
+    rInput.placeholder = "Add a comment…";
     rInput.maxLength = 2000;
-
     const rFoot = document.createElement("div");
     rFoot.className = "reply-foot";
     const rErr = document.createElement("span");
@@ -1373,14 +1243,14 @@ button { cursor: pointer; }
     const rBtn = document.createElement("button");
     rBtn.type = "submit";
     rBtn.className = "btn primary sm";
-    rBtn.textContent = "Post comment";
+    rBtn.textContent = "Post";
     rFoot.append(rErr, rBtn);
 
     rForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const text = rInput.value.trim();
       if (!text) {
-        rErr.textContent = "Write a note first.";
+        rErr.textContent = "Write a comment first.";
         return;
       }
       rErr.textContent = "";
@@ -1398,13 +1268,13 @@ button { cursor: pointer; }
       } catch (err) {
         rErr.textContent = err.message;
         rBtn.disabled = false;
-        rBtn.textContent = "Post comment";
+        rBtn.textContent = "Post";
       }
     });
 
     rForm.append(rInput, rFoot);
-    dSec.appendChild(rForm);
-    body.appendChild(dSec);
+    cWrap.appendChild(rForm);
+    body.appendChild(cWrap);
   }
 
   function toggleCompose(open) {
@@ -1452,7 +1322,7 @@ button { cursor: pointer; }
     }
   }
 
-  // Wire column drop targets
+  // Drop targets
   document.querySelectorAll(".col").forEach((col) => {
     col.addEventListener("dragover", (e) => {
       if (draggingId === null) return;
@@ -1468,11 +1338,13 @@ button { cursor: pointer; }
       col.classList.remove("drop-over");
       const id = Number(e.dataTransfer.getData("text/plain") || draggingId);
       const targetState = col.dataset.state;
-      if (id && targetState) moveTicket(id, targetState);
+      const cur = tickets.find((t) => t.id === id);
+      if (cur && targetState && cur.state !== targetState) {
+        patchTicket(id, { state: targetState }, `Moved to ${COL_MAP[targetState].label}`);
+      }
     });
   });
 
-  // Wire controls
   $("themeBtn").addEventListener("click", () => {
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
     applyTheme(isLight ? "dark" : "light");
@@ -1504,20 +1376,14 @@ button { cursor: pointer; }
   $("composeForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const title = $("fTitle").value.trim();
-    const listing_url = $("fUrl").value.trim();
     const description = $("fDesc").value.trim();
     const type = $("fType").value;
     const priority = Number($("fPriority").value);
 
     $("composeErr").textContent = "";
     if (!title) {
-      $("composeErr").textContent = "Enter a short title first.";
+      $("composeErr").textContent = "Enter a title first.";
       $("fTitle").focus();
-      return;
-    }
-    if (listing_url && !/^https?:\/\/.+/i.test(listing_url)) {
-      $("composeErr").textContent = "Listing link must start with https:// or http://";
-      $("fUrl").focus();
       return;
     }
 
@@ -1527,7 +1393,7 @@ button { cursor: pointer; }
     try {
       const res = await api("/api/tickets", {
         method: "POST",
-        body: JSON.stringify({ type, priority, title, listing_url, description }),
+        body: JSON.stringify({ type, priority, title, description }),
       });
       tickets.unshift(res.ticket);
       toggleCompose(false);
@@ -1537,7 +1403,7 @@ button { cursor: pointer; }
       $("composeErr").textContent = err.message;
     } finally {
       btn.disabled = false;
-      btn.textContent = "Create work item";
+      btn.textContent = "Create";
     }
   });
 

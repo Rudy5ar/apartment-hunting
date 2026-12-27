@@ -13,7 +13,7 @@ from hunter.notify import send
 
 log = logging.getLogger("hunter.board")
 
-VALID_TYPES = ("bug", "request")
+VALID_TYPES = ("bug", "feature", "nitpick")
 VALID_STATES = ("new", "active", "resolved")
 VALID_PRIORITIES = (1, 2, 3, 4)
 
@@ -22,7 +22,7 @@ STATE_LABELS = {
     "active": "Active",
     "resolved": "Resolved",
 }
-TYPE_LABELS = {"bug": "Bug", "request": "Filter Change"}
+TYPE_LABELS = {"bug": "Bug", "feature": "Feature", "nitpick": "Nitpick"}
 
 
 def _now_iso() -> str:
@@ -209,6 +209,14 @@ def update_ticket(
             raise ValueError("Invalid state")
         if new_state != old_state:
             ticket["state"] = new_state
+            changed = True
+
+    if "type" in payload:
+        new_type = str(payload["type"]).strip().lower()
+        if new_type not in VALID_TYPES:
+            raise ValueError("Invalid work item type")
+        if new_type != ticket.get("type"):
+            ticket["type"] = new_type
             changed = True
 
     if "priority" in payload:

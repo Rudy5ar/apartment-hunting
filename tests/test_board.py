@@ -59,9 +59,10 @@ def main() -> None:
                 assert moved["state"] == "active"
                 assert len(sent) == 2 and sent[1][0] == "5313317316"
 
-                # Dev moves to Resolved -> pings PM
-                updated = update_ticket(store, dev, 101, {"state": "resolved"})
+                # Dev updates category and moves to Resolved -> pings PM
+                updated = update_ticket(store, dev, 101, {"state": "resolved", "type": "nitpick"})
                 assert updated["state"] == "resolved"
+                assert updated["type"] == "nitpick"
                 assert len(sent) == 3 and sent[2][0] == "7340791476"
 
                 # PM comments -> pings Dev
