@@ -14,6 +14,13 @@ from hunter.__main__ import poll_once
 from hunter.config import load_config
 from hunter.store import make_store
 
+log = logging.getLogger("hunter.schedule")
+
+PROFILES = [
+    ("svetlana", "config.yaml", "hunter-state.json", "TELEGRAM_CHAT_ID"),
+    ("petar", "config.petar.yaml", "hunter-state-petar.json", "DEV_TELEGRAM_CHAT_ID"),
+]
+
 
 @schedule(cron="*/15 * * * *", name="poll-listings", regions=["fra1"])
 def poll_listings() -> None:
@@ -21,9 +28,17 @@ def poll_listings() -> None:
     logging.getLogger("httpx").setLevel(logging.WARNING)
     logging.getLogger("httpcore").setLevel(logging.WARNING)
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "")
-    if not token or not chat_id:
-        raise RuntimeError("Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Vercel env vars")
-    cfg = load_config(str(ROOT / "config.yaml"))
-    store = make_store()
-    poll_once(cfg, store, token, chat_id)
+    if not token:
+        raise RuntimeError("Set TELEGRAM_BOT_TOKEN in Vercel env vars")
+
+    for name, config_file, blob_name, chat_env in PROFILES:
+        config_path = ROOT / config_file
+        chat_id = os.environ.get(chat_env, "")
+        if not config_path.exists() or not chat_id:
+            continue
+        try:
+            cfg = load_config(str(config_path))
+            store = make_store(blob_name=blob_name, local_path=f"data/{name}.db")
+            poll_once(cfg, store, token, chat_id)
+        except Exception:
+            log.exception("profile %s poll failed", name)

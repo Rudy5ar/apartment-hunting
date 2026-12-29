@@ -1,0 +1,24 @@
+poll_seconds: 45
+filters:
+  city: novi sad
+  structures: [garsonjera, jednosoban, jednoiposoban]
+  min_rent_eur: 100
+  max_rent_eur: 250
+  neighborhoods:
+    - liman
+    - grbavica
+    - bulevar oslobodjenja
+    - jevrejska
+    - futoska
+    - socijalno
+    - adamovicevo
+    - sajmiste
+    - detelinara
+    - telep
+    - bistrica
+    - novo naselje
+  required: [namesten, klima, optika]
+sites:
+  - { id: fourzida, enabled: true }
+  - { id: halooglasi, enabled: false } # returns 403 from Vercel datacenter IPs (works locally)
+  - { id: cityexpert, enabled: true }

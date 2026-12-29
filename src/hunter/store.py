@@ -97,7 +97,7 @@ class BlobStore:
         self._dirty = False
 
 
-def make_store() -> Store | BlobStore:
+def make_store(blob_name: str = "hunter-state.json", local_path: str = "data/seen.db") -> Store | BlobStore:
     if os.environ.get("BLOB_READ_WRITE_TOKEN") or os.environ.get("BLOB_STORE_ID"):
-        return BlobStore()
-    return Store()
+        return BlobStore(pathname=blob_name)
+    return Store(path=local_path)

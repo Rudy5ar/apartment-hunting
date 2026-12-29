@@ -48,7 +48,7 @@ def _required_ok(listing: Listing, required: list[str]) -> bool:
     for term in required:
         key = fold(term)
         if key == "optika":
-            if not re.search(r"optik", blob):
+            if not re.search(r"opti(?:k|ck)", blob):
                 return False
             continue
         if key == "namesten":
