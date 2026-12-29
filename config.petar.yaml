@@ -17,7 +17,7 @@ filters:
     - telep
     - bistrica
     - novo naselje
-  required: [namesten, klima, optika]
+  required: [namesten, klima]
 sites:
   - { id: fourzida, enabled: true }
   - { id: halooglasi, enabled: false } # returns 403 from Vercel datacenter IPs (works locally)
