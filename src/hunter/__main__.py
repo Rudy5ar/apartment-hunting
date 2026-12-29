@@ -39,6 +39,7 @@ def poll_once(cfg, store: Store | BlobStore, token: str, chat_id: str) -> None:
                     continue
             matched = amenity_match(listing, cfg.filters)
             if not matched:
+                store.mark(site.id, listing.id)
                 continue
             if baseline:
                 store.mark(site.id, listing.id)
@@ -63,8 +64,8 @@ def poll_once(cfg, store: Store | BlobStore, token: str, chat_id: str) -> None:
                 log.exception("baseline telegram failed for %s", site.id)
                 continue
             store.set_ready(site.id)
-            store.flush()
             log.info("%s baseline saved %s matches", site.id, len(matches))
+        store.flush()
 
 
 def main() -> None:
