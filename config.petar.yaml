@@ -1,12 +1,13 @@
 poll_seconds: 45
 filters:
   city: novi sad
-  structures: [jednosoban, jednoiposoban, dvosoban]
+  structures: [garsonjera, jednosoban, jednoiposoban, dvosoban]
   min_rent_eur: 100
   max_rent_eur: 300
   neighborhoods:
     - liman
     - grbavica
+    - nova detelinara
     - adamovicevo
     - bulevar oslobodjenja
     - bulevar evrope
