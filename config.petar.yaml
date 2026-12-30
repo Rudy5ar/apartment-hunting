@@ -1,22 +1,23 @@
 poll_seconds: 45
 filters:
   city: novi sad
-  structures: [garsonjera, jednosoban, jednoiposoban]
+  structures: [jednosoban, jednoiposoban, dvosoban]
   min_rent_eur: 100
-  max_rent_eur: 250
+  max_rent_eur: 300
   neighborhoods:
     - liman
     - grbavica
+    - adamovicevo
     - bulevar oslobodjenja
+    - bulevar evrope
+    - sajmiste
+    - socijalno
+    - rotkvarija
     - jevrejska
     - futoska
-    - socijalno
-    - adamovicevo
-    - sajmiste
-    - detelinara
+    - centar
+    - stari grad
     - telep
-    - bistrica
-    - novo naselje
   required: [namesten, klima]
 sites:
   - { id: fourzida, enabled: true }

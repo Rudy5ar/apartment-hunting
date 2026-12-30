@@ -113,6 +113,10 @@ def main() -> None:
     assert amenity_match(listing(text="novi sad Grbavica jednosoban Namešteno klima optički internet"), opt_filters)
     assert amenity_match(listing(text="novi sad Grbavica jednosoban Namešteno klima optika"), opt_filters)
     assert not amenity_match(listing(text="novi sad Grbavica jednosoban Namešteno klima"), opt_filters)
+    assert not hard_match(
+        listing(structure="jednoiposoban", address="Izdajem garsonjeru Grbavica", url="https://x/izdajem-garsonjeru-grbavica", price_eur=250),
+        opt_filters,
+    )
 
     msg = format_listing(listing(), FILTERS.neighborhoods)
     assert msg.splitlines() == [

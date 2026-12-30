@@ -29,13 +29,15 @@ def matched_neighborhood(blob: str, neighborhoods: list[str]) -> str | None:
 
 def _structure_ok(listing: Listing, structures: list[str]) -> bool:
     got = fold(listing.structure)
+    wanted_keys = [fold(w) for w in structures]
+    if "garsonjera" not in wanted_keys:
+        head = fold(f"{listing.structure} {listing.address} {listing.url}")
+        if "garsonjer" in head:
+            return False
     blob = fold(f"{listing.structure} {listing.url} {listing.text}")
-    for wanted in structures:
-        key = fold(wanted)
+    for key in wanted_keys:
         if key == "jednosoban":
             if got == "jednosoban" or "jednosoban" in blob:
-                if "garsonjera" in blob and got != "jednosoban" and "jednosoban" not in blob:
-                    continue
                 return True
             continue
         if key == got or key in blob:
